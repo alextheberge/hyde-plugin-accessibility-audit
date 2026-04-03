@@ -1,0 +1,45 @@
+{
+  "name": "accessibility-audit",
+  "version": "1.0.0",
+  "author": "HydeUI Team",
+  "entry_point": "main.lua",
+  "required_api": "1",
+  "enabled": true,
+  "permissions": [
+    {
+      "type": "fs_read",
+      "scope": {
+        "paths": [
+          "content/**",
+          "_site/**",
+          "*.html"
+        ]
+      }
+    },
+    {
+      "type": "fs_write",
+      "scope": {
+        "paths": [
+          "_reports/**",
+          "accessibility-report.html"
+        ]
+      }
+    },
+    "ui",
+    "log"
+  ],
+  "capabilities": [
+    "accessibility",
+    "quality",
+    "linting"
+  ],
+  "resources": {
+    "memory_mb": 100,
+    "storage_mb": 50,
+    "timeout_ms": 30000,
+    "cpu_percent": 50
+  },
+  "id": "hyde.accessibility-audit",
+  "description": "Automated accessibility checks for generated HTML. Flags missing alt text, inaccessible controls, and document structure issues.",
+  "homepage": "https://github.com/alextheberge/hyde-plugin-accessibility-audit"
+}
